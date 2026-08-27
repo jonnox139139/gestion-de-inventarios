@@ -1,0 +1,172 @@
+# 📦 Sistema de Inventarios - .gitignore
+# Este archivo especifica qué archivos y carpetas Git debe ignorar
+
+# ===============================================
+# 📁 Dependencies
+# ===============================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# ===============================================
+# 📚 Documentación local (no se versiona)
+# ===============================================
+docs/
+
+# ===============================================
+# 🔐 Environment Variables (CRÍTICO)
+# ===============================================
+# Solo ignorar el archivo .env real, NO la carpeta config/
+config/.env
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# ===============================================
+# 📝 Logs
+# ===============================================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ===============================================
+# 🏃‍♂️ Runtime data
+# ===============================================
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# ===============================================
+# 📊 Testing & Coverage
+# ===============================================
+coverage/
+*.lcov
+.nyc_output
+.jest/
+
+# ===============================================
+# 🔧 Build outputs
+# ===============================================
+build/
+dist/
+.tmp/
+.next/
+.nuxt/
+.vuepress/dist/
+
+# ===============================================
+# 💾 Cache directories
+# ===============================================
+.npm
+.eslintcache
+.cache/
+.parcel-cache/
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+
+# ===============================================
+# 🗄️ Database files
+# ===============================================
+*.db
+*.sqlite
+*.sqlite3
+
+# ===============================================
+# 📁 Temporary files
+# ===============================================
+tmp/
+temp/
+.tmp/
+
+# ===============================================
+# 💽 OS generated files
+# ===============================================
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+# Linux
+*~
+
+# ===============================================
+# 🛠️ IDE files
+# ===============================================
+# VS Code (mantener configuración del proyecto)
+# .vscode/ - COMENTADO para mantener configuración del proyecto
+
+# IntelliJ IDEA
+.idea/
+
+# Sublime Text
+*.sublime-workspace
+*.sublime-project
+
+# Vim
+*.swp
+*.swo
+*~
+
+# ===============================================
+# 📤 Upload directories
+# ===============================================
+uploads/
+public/uploads/
+
+# ===============================================
+# 🔗 Yarn
+# ===============================================
+.yarn-integrity
+yarn-error.log
+
+# ===============================================
+# 📱 React Native
+# ===============================================
+.expo/
+.expo-shared/
+
+# ===============================================
+# 🌐 Serverless
+# ===============================================
+.serverless/
+
+# ===============================================
+# 🔌 Webpack
+# ===============================================
+.fusebox/
+
+# ===============================================
+# 📊 Misc
+# ===============================================
+.tern-port
+lib-cov/
+.grunt/
+bower_components/
+.node_repl_history
+*.tgz
+.dynamodb/
+.vscode-test/
+
+# ===============================================
+# 📋 Local config files
+# ===============================================
+config/local.json
+config/local.js
+
+

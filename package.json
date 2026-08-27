@@ -1,0 +1,42 @@
+{
+  "name": "inventario-simple",
+  "version": "1.0.0",
+  "description": "Sistema de inventarios simplificado con Node.js, Express y PostgreSQL",
+  "main": "backend/src/index.js",
+  "scripts": {
+    "start": "node backend/src/index.js",
+    "dev": "nodemon backend/src/index.js",
+    "server": "node backend/src/app.js",
+    "server:dev": "nodemon backend/src/app.js",
+    "create-admin": "node backend/scripts/crear-admin.js",
+    "seed:demo": "node backend/scripts/sembrar-datos.js",
+    "test": "jest",
+    "test:watch": "jest --watch"
+  },
+  "keywords": [
+    "inventario",
+    "nodejs",
+    "express",
+    "postgresql",
+    "crud"
+  ],
+  "author": "Sistema de Inventarios",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-validator": "^7.0.1",
+    "joi": "^17.13.3",
+    "jsonwebtoken": "8.5.1",
+    "pg": "^8.13.1",
+    "pg-hstore": "^2.3.4",
+    "sequelize": "^6.37.5"
+  },
+  "devDependencies": {
+    "jest": "^30.0.4",
+    "nodemon": "^3.0.2",
+    "supertest": "^7.1.3"
+  }
+}
