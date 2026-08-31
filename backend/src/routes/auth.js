@@ -6,10 +6,6 @@ const { auth } = require('../middleware/auth');
 
 const router = express.Router();
 
-// VULN-02 (CWE-639 / A01:2021-Broken Access Control - IDOR): cualquier usuario
-// autenticado puede consultar los datos de CUALQUIER otro usuario (incluido el
-// hash de la contraseña) simplemente cambiando el :id, sin verificar que sea su
-// propio perfil ni su rol. Ver docs/VULNERABILIDADES.md.
 router.get('/usuario/:id', auth, async (req, res) => {
     try {
         const usuario = await Usuario.findByPk(req.params.id);
@@ -38,8 +34,6 @@ router.post('/registro', async (req, res) => {
     try {
         const { nombre, email, contraseña } = req.body;
 
-        // VULN-05 (CWE-532 / A09:2021-Security Logging Failures): se registra la
-        // contraseña en texto plano en los logs del servidor. Ver docs/VULNERABILIDADES.md.
         console.log(`📝 Intento de registro: ${email} / contraseña: ${contraseña}`);
 
         // Verificar si el usuario ya existe
@@ -72,8 +66,6 @@ router.post('/login', async (req, res) => {
     try {
         const { email, contraseña } = req.body;
 
-        // VULN-05 (CWE-532 / A09:2021-Security Logging Failures): idem, contraseña
-        // en texto plano en los logs.
         console.log(`🔑 Intento de login: ${email} / contraseña: ${contraseña}`);
 
         // Buscar usuario
@@ -94,10 +86,6 @@ router.post('/login', async (req, res) => {
             });
         }
 
-        // VULN-05b (CWE-798 / A07:2021-Identification and Authentication Failures):
-        // si JWT_SECRET no está definido, se firma con un secreto débil y
-        // hardcodeado en el código fuente. Además no hay límite de intentos de
-        // login (fuerza bruta). Ver docs/VULNERABILIDADES.md.
         const token = jwt.sign(
             { id: usuario.id, nombre: usuario.nombre },
             process.env.JWT_SECRET || 'secreto',

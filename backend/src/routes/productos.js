@@ -7,9 +7,6 @@ const { validarProducto } = require('../middleware/validation');
 
 const router = express.Router();
 
-// VULN-01 (CWE-89 / A03:2021-Injection): búsqueda de productos por nombre usando
-// una consulta SQL construida por concatenación de strings en vez de parámetros
-// bindeados. Ver docs/VULNERABILIDADES.md.
 router.get('/buscar', auth, async (req, res) => {
     try {
         const { nombre } = req.query;

@@ -16,9 +16,6 @@ const testRoutes = require('./routes/test');
 
 const app = express();
 
-// VULN-06 (CWE-942 / A05:2021-Security Misconfiguration): CORS configurado para
-// reflejar y aceptar cualquier origen, sin restricción, en una API que expone
-// datos autenticados. Ver docs/VULNERABILIDADES.md.
 app.use(cors({ origin: true, credentials: true }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));

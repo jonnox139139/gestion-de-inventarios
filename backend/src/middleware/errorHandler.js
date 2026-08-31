@@ -34,10 +34,6 @@ const errorHandler = (err, req, res, next) => {
     });
   }
 
-  // VULN-06b (CWE-209 / A05:2021-Security Misconfiguration): se devuelve el
-  // stack trace completo al cliente en cualquier entorno (incluido producción),
-  // filtrando rutas internas, versiones de librerías y detalles de implementación.
-  // Ver docs/VULNERABILIDADES.md.
   res.status(error.statusCode || 500).json({
     success: false,
     message: error.message || 'Error interno del servidor',
